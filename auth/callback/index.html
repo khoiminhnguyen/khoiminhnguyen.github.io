@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cabin sign-in</title>
+  <script>
+    // Tesla redirects here when the developer portal requires an https redirect URI.
+    // Forward the query to the app scheme so ASWebAuthenticationSession can catch it
+    // on a free Apple developer account, which cannot use associated domains.
+    var target = "cabin://auth/callback" + window.location.search;
+    window.location.replace(target);
+  </script>
+</head>
+<body>
+  <p>Returning to Cabin. If nothing happens, open this link:</p>
+  <p><a id="link">Open Cabin</a></p>
+  <script>document.getElementById("link").href = "cabin://auth/callback" + window.location.search;</script>
+</body>
+</html>
